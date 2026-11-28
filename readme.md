@@ -26,13 +26,13 @@ public/
    - **Branch:** `main` — thư mục `/ (root)`
 4. Nhấn **Save** và chờ vài chục giây để GitHub build và cấp URL `https://dn2cathaylife-svg.github.io/public/`.
 
-## Cách thêm một trang HTML mới
+## Cách thêm một file hoặc link mới
 
 1. Tạo file mới (ví dụ `bao-cao.html` hoặc `bao-cao/index.html`).
-2. Nếu muốn hiển thị trên trang chủ, mở `index.html` và thêm một mục vào mảng `PAGES`:
+2. Mở `index.html` và thêm một mục vào đầu mảng `ITEMS` (mọi mục khi click sẽ tự động mở ở tab mới):
 
 ```js
-const PAGES = [
+const ITEMS = [
   {
     title: "Báo cáo tháng",
     path: "./bao-cao.html",
