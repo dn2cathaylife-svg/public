@@ -8,12 +8,14 @@
     :root {
       --bg: #f8fafc;
       --text: #0f172a;
+      --muted: #475569;
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
         --bg: #0f172a;
         --text: #f1f5f9;
+        --muted: #94a3b8;
       }
     }
 
@@ -35,14 +37,38 @@
       text-align: center;
     }
 
+    main {
+      max-width: 34rem;
+    }
+
     h1 {
       font-size: 1.5rem;
       font-weight: 600;
       letter-spacing: -0.01em;
+      margin-bottom: 0.75rem;
+    }
+
+    p {
+      font-size: 1.05rem;
+      line-height: 1.65;
+    }
+
+    .notice {
+      margin-top: 0.5rem;
+      font-size: 0.95rem;
+      color: var(--muted);
     }
   </style>
 </head>
 <body>
-  <h1>Liên hệ Thanh Tú</h1>
+  <main>
+    <h1>Chào bạn 👋</h1>
+    <p>
+      Có vẻ bạn đang muốn tìm hiểu thêm nhiều thứ khác — xin vui lòng liên hệ trực tiếp <strong>Thanh Tú</strong> nhé.
+    </p>
+    <p class="notice">
+      Vui lòng dừng tại đây và không cố gắng dò tìm thêm. Cảm ơn bạn!
+    </p>
+  </main>
 </body>
 </html>
