@@ -9,13 +9,31 @@
       --bg: #f8fafc;
       --text: #0f172a;
       --muted: #475569;
+      --border: rgba(15, 23, 42, 0.08);
+      --card-bg: rgba(255, 255, 255, 0.72);
+      --card-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+      --dot-color: rgba(15, 23, 42, 0.06);
+      --blob-1: rgba(99, 102, 241, 0.25);
+      --blob-2: rgba(236, 72, 153, 0.22);
+      --blob-3: rgba(14, 165, 233, 0.22);
+      --btn-bg: rgba(15, 23, 42, 0.05);
+      --btn-hover: rgba(15, 23, 42, 0.1);
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #0f172a;
+        --bg: #0b1120;
         --text: #f1f5f9;
         --muted: #94a3b8;
+        --border: rgba(241, 245, 249, 0.12);
+        --card-bg: rgba(15, 23, 42, 0.68);
+        --card-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+        --dot-color: rgba(241, 245, 249, 0.06);
+        --blob-1: rgba(99, 102, 241, 0.3);
+        --blob-2: rgba(236, 72, 153, 0.24);
+        --blob-3: rgba(56, 189, 248, 0.24);
+        --btn-bg: rgba(241, 245, 249, 0.08);
+        --btn-hover: rgba(241, 245, 249, 0.15);
       }
     }
 
@@ -26,8 +44,10 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+      background-size: 24px 24px;
       color: var(--text);
       min-height: 100vh;
       display: flex;
@@ -35,40 +55,282 @@
       justify-content: center;
       padding: 1.5rem;
       text-align: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .bg-blobs {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(70px);
+      animation: float 16s ease-in-out infinite alternate;
+    }
+
+    .blob-1 {
+      width: 24rem;
+      height: 24rem;
+      background: var(--blob-1);
+      top: -6rem;
+      left: -4rem;
+    }
+
+    .blob-2 {
+      width: 22rem;
+      height: 22rem;
+      background: var(--blob-2);
+      bottom: -6rem;
+      right: -4rem;
+      animation-delay: -5s;
+      animation-duration: 19s;
+    }
+
+    .blob-3 {
+      width: 18rem;
+      height: 18rem;
+      background: var(--blob-3);
+      top: 40%;
+      left: 55%;
+      animation-delay: -10s;
+      animation-duration: 22s;
+    }
+
+    .spotlight {
+      position: fixed;
+      width: 28rem;
+      height: 28rem;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.14) 0%, transparent 70%);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 0;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    body:hover .spotlight {
+      opacity: 1;
     }
 
     main {
+      position: relative;
+      z-index: 1;
       max-width: 34rem;
+      width: 100%;
+      padding: 2.25rem 1.75rem;
+      border-radius: 1.5rem;
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      box-shadow: var(--card-shadow);
+      animation: card-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
     h1 {
-      font-size: 1.5rem;
-      font-weight: 600;
+      font-size: 1.55rem;
+      font-weight: 700;
       letter-spacing: -0.01em;
       margin-bottom: 0.75rem;
     }
 
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.65rem;
+    }
+
+    .wave {
+      display: inline-block;
+      transform-origin: 70% 70%;
+      animation: wave 2.4s ease-in-out infinite;
+    }
+
     p {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       line-height: 1.65;
     }
 
     .notice {
       margin-top: 0.5rem;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       color: var(--muted);
+    }
+
+    .divider {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 1.6rem auto;
+      width: 5rem;
+    }
+
+    .fun-zone {
+      margin-top: 1.6rem;
+    }
+
+    .peek-btn {
+      font: inherit;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--muted);
+      background: var(--btn-bg);
+      border: 1px solid var(--border);
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+      user-select: none;
+    }
+
+    .peek-btn:hover {
+      background: var(--btn-hover);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+
+    .peek-btn:active {
+      transform: scale(0.97);
+    }
+
+    .shake {
+      animation: shake 0.35s ease;
+    }
+
+    .spark {
+      position: fixed;
+      pointer-events: none;
+      z-index: 2;
+      font-size: 1.1rem;
+      animation: pop 0.85s ease-out forwards;
+    }
+
+    @keyframes float {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(35px, -25px) scale(1.08); }
+      100% { transform: translate(-25px, 30px) scale(0.95); }
+    }
+
+    @keyframes wave {
+      0%, 60%, 100% { transform: rotate(0deg); }
+      10%, 30% { transform: rotate(14deg); }
+      20% { transform: rotate(-8deg); }
+      40% { transform: rotate(-4deg); }
+      50% { transform: rotate(10deg); }
+    }
+
+    @keyframes card-in {
+      from { opacity: 0; transform: translateY(16px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    @keyframes pop {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.6); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.2) rotate(var(--rot)); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .blob, .wave, main, .shake, .spark {
+        animation: none !important;
+      }
+      .spotlight {
+        display: none;
+      }
     }
   </style>
 </head>
 <body>
+  <div class="bg-blobs" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+  <div class="spotlight" id="spotlight" aria-hidden="true"></div>
+
   <main>
-    <h1>Chào bạn 👋</h1>
-    <p>
-      Có vẻ bạn đang muốn tìm hiểu thêm nhiều thứ khác — xin vui lòng liên hệ trực tiếp <strong>Thanh Tú</strong> nhé.
-    </p>
-    <p class="notice">
-      Vui lòng dừng tại đây và không cố gắng dò tìm thêm. Cảm ơn bạn!
-    </p>
+    <section lang="vi">
+      <h1>Chào bạn <span class="wave">👋</span></h1>
+      <p>
+        Có vẻ bạn đang muốn tìm hiểu thêm nhiều thứ khác — xin vui lòng liên hệ trực tiếp <strong>Thanh Tú</strong> nhé.
+      </p>
+      <p class="notice">
+        Vui lòng dừng tại đây vì có tìm cũng không thấy đâu. Cảm ơn bạn!
+      </p>
+    </section>
+
+    <hr class="divider" />
+
+    <section lang="zh-Hant-TW">
+      <h2>你好 <span class="wave">👋</span></h2>
+      <p>
+        看來你想再多看看這裡的其他內容——有需要請直接聯繫 <strong>Thanh Tú</strong> 喔。
+      </p>
+      <p class="notice">
+        請就停在這裡，再怎麼找也找不到的。謝謝你！
+      </p>
+    </section>
+
+    <div class="fun-zone">
+      <button class="peek-btn" id="peekBtn" type="button">🔍 Thử tìm thêm xem sao?</button>
+    </div>
   </main>
+
+  <script>
+    const spotlight = document.getElementById('spotlight');
+    window.addEventListener('pointermove', (e) => {
+      spotlight.style.left = e.clientX + 'px';
+      spotlight.style.top = e.clientY + 'px';
+    });
+
+    const messages = [
+      '🕵️ Đã bảo là không thấy đâu mà!',
+      '👀 Vẫn đang tìm à? Hết thật rồi!',
+      '🙈 404: Bí mật không tồn tại~',
+      '💬 Nhắn Thanh Tú cho nhanh nè!',
+      '🍵 Nghỉ tay uống trà đi bạn ơi~'
+    ];
+    const emojis = ['✨', '🕵️', '👀', '🚫', '💬', '🍵'];
+    let idx = 0;
+
+    const btn = document.getElementById('peekBtn');
+    btn.addEventListener('click', (e) => {
+      btn.textContent = messages[idx % messages.length];
+      idx++;
+      btn.classList.remove('shake');
+      void btn.offsetWidth;
+      btn.classList.add('shake');
+
+      const rect = btn.getBoundingClientRect();
+      const cx = e.clientX || rect.left + rect.width / 2;
+      const cy = e.clientY || rect.top + rect.height / 2;
+
+      for (let i = 0; i < 6; i++) {
+        const s = document.createElement('span');
+        s.className = 'spark';
+        s.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        const angle = (Math.PI * 2 * i) / 6 + (Math.random() - 0.5) * 0.5;
+        const dist = 40 + Math.random() * 45;
+        s.style.left = cx + 'px';
+        s.style.top = cy + 'px';
+        s.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+        s.style.setProperty('--dy', Math.sin(angle) * dist - 20 + 'px');
+        s.style.setProperty('--rot', (Math.random() * 60 - 30) + 'deg');
+        document.body.appendChild(s);
+        s.addEventListener('animationend', () => s.remove());
+      }
+    });
+  </script>
 </body>
 </html>
