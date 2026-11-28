@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Public Static Pages</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --tag-bg: #eff6ff;
+      --tag-text: #1d4ed8;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --surface: #1e293b;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #334155;
+        --accent: #60a5fa;
+        --accent-hover: #93c5fd;
+        --tag-bg: rgba(96, 165, 250, 0.15);
+        --tag-text: #93c5fd;
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 3rem 1.25rem;
+      flex: 1;
+    }
+
+    header {
+      margin-bottom: 2rem;
+    }
+
+    header h1 {
+      font-size: 1.875rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .search-box {
+      margin-bottom: 1.5rem;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      padding: 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .card:hover .card-title {
+      color: var(--accent-hover);
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .tag {
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      color: var(--muted);
+    }
+
+    .empty-state p + p {
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Public Static Pages</h1>
+      <p>Danh sách các trang HTML tĩnh được xuất bản qua GitHub Pages.</p>
+    </header>
+
+    <div class="search-box" id="search-wrapper" hidden>
+      <input
+        type="search"
+        id="search-input"
+        placeholder="Tìm kiếm trang theo tên, mô tả hoặc thẻ..."
+        aria-label="Tìm kiếm trang"
+      />
+    </div>
+
+    <section id="page-list" class="grid" aria-live="polite"></section>
+  </main>
+
+  <footer>
+    Hosted on <a href="https://github.com/dn2cathaylife-svg/public" target="_blank" rel="noopener noreferrer">GitHub Pages</a>
+  </footer>
+
+  <script>
+    /**
+     * Danh sách các trang HTML tĩnh để hiển thị trên trang chủ.
+     * Khi thêm file HTML mới, thêm một object vào mảng PAGES bên dưới:
+     * {
+     *   title: "Tên trang",
+     *   path: "./ten-trang.html", // Luôn dùng đường dẫn tương đối
+     *   description: "Mô tả ngắn về nội dung trang.",
+     *   tag: "Phân loại",
+     *   updated: "YYYY-MM-DD"
+     * }
+     */
+    const PAGES = [];
+
+    const listEl = document.getElementById("page-list");
+    const searchWrapper = document.getElementById("search-wrapper");
+    const searchInput = document.getElementById("search-input");
+
+    function renderPages(items) {
+      if (PAGES.length === 0) {
+        listEl.className = "";
+        listEl.innerHTML = `
+          <div class="empty-state">
+            <p><strong>Chưa có trang nào được xuất bản.</strong></p>
+            <p>Thêm file <code>.html</code> vào repo và khai báo trong mảng <code>PAGES</code> của <code>index.html</code>.</p>
+          </div>
+        `;
+        return;
+      }
+
+      searchWrapper.hidden = false;
+
+      if (items.length === 0) {
+        listEl.className = "";
+        listEl.innerHTML = `
+          <div class="empty-state">
+            <p>Không tìm thấy trang phù hợp.</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.className = "grid";
+      listEl.innerHTML = items
+        .map((page) => {
+          const title = escapeHtml(page.title || page.path);
+          const path = escapeHtml(page.path);
+          const desc = escapeHtml(page.description || "");
+          const tag = page.tag ? `<span class="tag">${escapeHtml(page.tag)}</span>` : "<span></span>";
+          const updated = page.updated ? `<span>${escapeHtml(page.updated)}</span>` : "";
+
+          return `
+            <a class="card" href="${path}">
+              <div class="card-title">${title}</div>
+              ${desc ? `<div class="card-desc">${desc}</div>` : ""}
+              <div class="card-meta">
+                ${tag}
+                ${updated}
+              </div>
+            </a>
+          `;
+        })
+        .join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    searchInput.addEventListener("input", (event) => {
+      const keyword = event.target.value.trim().toLowerCase();
+      if (!keyword) {
+        renderPages(PAGES);
+        return;
+      }
+      const filtered = PAGES.filter((p) =>
+        [p.title, p.description, p.tag, p.path]
+          .filter(Boolean)
+          .some((field) => field.toLowerCase().includes(keyword))
+      );
+      renderPages(filtered);
+    });
+
+    renderPages(PAGES);
+  </script>
+</body>
+</html>
