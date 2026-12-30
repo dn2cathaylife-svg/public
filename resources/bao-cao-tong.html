@@ -1172,7 +1172,26 @@ body[data-season="newyear"]:is([data-workspace-view=bonus2027],[data-workspace-v
 .auth-pw-row button:focus-visible,.auth-submit:focus-visible{outline:2px solid var(--workspace-accent);outline-offset:2px}
 .auth-form .auth-status{margin-top:20px;padding:11px 14px;border-radius:10px;font-size:14px;background:var(--workspace-light);color:var(--workspace-ink)}
 .auth-status[hidden]{display:none}
-#auth-overlay.is-restoring .auth-form>:not(.auth-status){display:none}
+#auth-overlay:is(.is-restoring,.is-loading) .auth-form>:not(.auth-status,.auth-loader){display:none}
+/* Mèo Thần Tài chỉ xuất hiện khi chờ phản hồi đăng nhập hoặc khôi phục phiên. */
+.auth-loader{display:none;width:min(100%,352px);margin:auto;pointer-events:none}
+#auth-overlay.is-loading .auth-form{align-self:center;padding-block:24px}
+#auth-overlay.is-loading .auth-loader{display:block}
+#auth-overlay.is-loading .auth-status:not(.err){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0;margin:0}
+.fortune-cat{position:relative;z-index:1;display:block;width:min(100%,252px);margin:0 auto -9px;overflow:visible}
+.fortune-track{position:relative;height:15px;border-radius:20px;overflow:hidden;background:linear-gradient(#194d95,#0b2e69 58%,#051734);box-shadow:0 0 0 1px #e6b654,0 4px 12px #05183930,inset 0 1px 2px #fff5}
+.fortune-streak{position:absolute;inset:0 auto 0 0;width:72%;left:14%;background:linear-gradient(90deg,transparent,#ffc64038 24%,#ffb319 65%,#ffea83 81%,#fffbe1 87%,#ffcb44 91%,transparent);filter:drop-shadow(0 0 5px #ffd054)}
+.fortune-streak::after{content:"";position:absolute;inset:2px 5%;background:radial-gradient(circle at 16% 65%,#ffeb92 1px,transparent 2px),radial-gradient(circle at 35% 20%,white 1px,transparent 2px),radial-gradient(circle at 52% 80%,#fff8c4 1.5px,transparent 2px),radial-gradient(circle at 72% 45%,white 1.5px,transparent 2.5px)}
+@media(prefers-reduced-motion:no-preference){
+  .fortune-streak{animation:fortune-run 1.85s linear -.92s infinite}
+  .fortune-arm{animation:fortune-wave 1.12s ease-in-out infinite}
+  .fortune-paw{animation:fortune-curl 1.12s ease-in-out infinite}
+  .fortune-glint{animation:fortune-shine 1.6s ease-in-out var(--delay,0s) infinite;transform-box:fill-box;transform-origin:center}
+}
+@keyframes fortune-run{from{transform:translateX(-122%)}to{transform:translateX(122%)}}
+@keyframes fortune-wave{0%,100%{transform:rotate(-4deg)}48%{transform:rotate(16deg) scaleY(.78)}}
+@keyframes fortune-curl{0%,100%{transform:rotate(4deg)}52%{transform:rotate(-25deg) translateY(4px)}}
+@keyframes fortune-shine{0%,100%{opacity:.16;transform:scale(.5)}50%{opacity:1;transform:scale(1.1)}}
 .auth-form .auth-status.err{background:#fdecec;color:#8f1d1d}
 :root[data-theme="dark"] .auth-form .auth-status.err{background:#3a1b20;color:#ffb9b9}
 @media(max-width:820px){
@@ -1262,9 +1281,96 @@ body[data-season="newyear"] .auth-submit:hover{background:#ffd166}
         <button type="button" id="auth-pass-toggle" aria-label="Hiện mật khẩu">Hiện</button>
       </div>
     </div>
+    <div class="auth-loader" aria-hidden="true">
+      <svg class="fortune-cat" viewBox="0 0 300 288" xmlns="http://www.w3.org/2000/svg" focusable="false">
+        <defs>
+          <linearGradient id="cat-gold" x2=".7" y2="1">
+            <stop stop-color="#ffe98e"/><stop offset=".32" stop-color="#ffbc2c"/><stop offset=".66" stop-color="#ffdb61"/><stop offset="1" stop-color="#f5a71c"/>
+          </linearGradient>
+          <pattern id="cat-waves" width="26" height="14" patternUnits="userSpaceOnUse">
+            <rect width="26" height="14" fill="#0aaa60"/>
+            <path d="M-13 7a13 13 0 0 1 26 0a13 13 0 0 1 26 0M-9 7a9 9 0 0 1 18 0m8 0a9 9 0 0 1 18 0M-5 7a5 5 0 0 1 10 0m16 0a5 5 0 0 1 10 0M0 14a13 13 0 0 1 26 0M4 14a9 9 0 0 1 18 0M8 14a5 5 0 0 1 10 0" fill="none" stroke="#d2ffcf" stroke-width="1.4"/>
+          </pattern>
+          <path id="cat-star" d="M0-14Q2-2 12 0Q2 2 0 14Q-2 2-12 0Q-2-2 0-14Z"/>
+        </defs>
+        <g transform="translate(0 -88)">
+          <g fill="#ffcc43" stroke="#ec9b1e" stroke-width="1">
+            <use class="fortune-glint" href="#cat-star" x="54" y="173"/>
+            <use class="fortune-glint" href="#cat-star" x="244" y="142" style="--delay:-.8s"/>
+            <use class="fortune-glint" href="#cat-star" x="46" y="283" style="--delay:-.5s"/>
+            <use class="fortune-glint" href="#cat-star" x="257" y="294" style="--delay:-1.2s"/>
+            <circle cx="65" cy="145" r="2"/><circle cx="35" cy="263" r="2.5"/><circle cx="263" cy="166" r="2.5"/><circle cx="244" cy="317" r="2"/>
+          </g>
+          <ellipse cx="150" cy="366" rx="99" ry="7" fill="#c17626" opacity=".14"/>
+          <g fill="white" stroke="#353439" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round">
+            <!-- Thân, chân và các đốm tam thể -->
+            <path d="M99 288C56 290 60 353 99 361Q147 369 205 361C242 349 236 297 204 298Q199 252 181 230L114 229Z"/>
+            <path d="M74 341Q86 362 108 341Q145 364 184 336Q200 358 224 340Q212 368 173 361L104 359Q83 358 74 341" fill="#e3e8e9" stroke="none"/>
+            <path d="M75 307Q71 315 72 335Q87 334 87 315Q87 304 81 301ZM214 302Q204 326 227 336Q232 311 214 302" fill="#ffa442" stroke="none"/>
+            <path d="M76 307Q70 317 73 330Q88 322 80 304ZM218 306Q211 322 228 329Q229 313 218 306" fill="#49464a" stroke="none"/>
+            <path d="M102 287Q94 324 111 343M203 291Q204 300 202 314M198 333Q197 345 179 353" stroke-width="2.1" fill="none"/>
+            <path d="M112 349Q80 345 76 357Q71 369 90 367Q114 370 122 360M180 354Q194 345 211 350Q226 353 223 364Q222 369 203 367Q184 368 177 361"/>
+            <path d="M86 367Q80 362 86 356M97 367Q92 363 95 357M204 367Q209 362 204 356M216 367Q220 361 214 356" stroke-width="2.2" fill="none"/>
+            <!-- Khăn sóng và chuông -->
+            <path d="M96 235Q105 311 163 299Q195 297 201 236Z" fill="url(#cat-waves)"/>
+            <path d="M95 233Q98 260 150 258Q199 259 203 234Z" fill="#ef3d49"/>
+            <path d="M109 249Q147 261 187 248" stroke="#ff8a83" fill="none" stroke-width="2"/>
+            <circle cx="149" cy="270" r="13.5" fill="url(#cat-gold)" stroke-width="2.2"/>
+            <path d="M134 267Q149 264 164 267L164 271Q150 269 134 271Z" fill="#fff098" stroke-width="2"/>
+            <circle cx="149" cy="275" r="2.3" fill="#473d34" stroke="none"/>
+            <path d="M149 275L153 281M142 265L145 262" stroke-width="1.7"/>
+            <!-- Đồng vàng 千万両 -->
+            <g transform="rotate(-13 139 329)">
+              <rect x="106" y="285" width="66" height="88" rx="31" fill="url(#cat-gold)"/>
+              <rect x="110" y="289" width="58" height="80" rx="27" fill="none" stroke="#fff39b" stroke-width="2.2"/>
+              <path d="M117 310Q137 306 162 301L168 312Q138 316 111 326ZM111 331L168 316L169 320L111 337Z" fill="#fff" opacity=".37" stroke="none"/>
+              <path d="M124 298Q142 301 151 297M119 307Q141 311 158 307M139 300L138 316M119 318Q132 322 159 318M136 320Q135 331 121 334M135 325L153 325Q153 339 143 333M120 340L157 340M124 358L124 346L154 346L154 358L149 357M139 341V358M132 350L132 354H146V350" fill="none" stroke-width="5.5"/>
+            </g>
+            <!-- Chân giữ đồng vàng -->
+            <path d="M99 241Q68 265 78 295Q87 319 111 317Q119 317 117 310Q123 309 119 302Q122 299 112 291L102 267" stroke-width="3"/>
+            <path d="M81 266Q98 280 79 296Q71 285 81 266" fill="#ffa442" stroke="none"/>
+            <path d="M80 271Q90 278 78 291Q75 283 80 271" fill="#49464a" stroke="none"/>
+            <path d="M117 310L111 305M119 303L115 300M116 315L109 311M79 294Q88 308 104 314" stroke-width="1.7" fill="none"/>
+            <!-- Mặt mèo -->
+            <path d="M90 145Q98 107 107 112Q115 113 132 130Q149 128 167 130Q189 107 195 113Q202 119 209 145Q226 173 227 200C228 238 194 250 150 250C107 250 72 239 72 200Q72 173 90 145Z"/>
+            <path d="M77 214Q89 244 149 244Q207 244 223 214Q213 248 149 248Q88 247 77 214" fill="#e4e9eb" stroke="none"/>
+            <path d="M98 143Q101 123 106 119Q114 121 122 133Q107 137 98 143M177 133Q183 124 192 119Q197 124 201 143Q189 136 177 133" fill="#ff696e" stroke="none"/>
+            <path d="M130 132Q149 130 169 132Q164 150 149 150Q134 149 130 132" fill="#ffa442" stroke="none"/>
+            <path d="M136 132Q150 130 163 132Q159 142 150 142Q140 142 136 132" fill="#49464a" stroke="none"/>
+            <path d="M104 165L108 178L106 177ZM114 158L118 174L115 172ZM126 161L129 173L126 171ZM194 165L190 178L193 176ZM184 158L180 174L183 172ZM173 161L170 173L173 171Z" fill="#ed9228" stroke="none"/>
+            <g stroke="none">
+              <circle cx="92" cy="210" r="14" fill="#ff7176"/><circle cx="207" cy="210" r="14" fill="#ff7176"/>
+              <path d="M97 200L76 196L83 199ZM101 206L77 211L84 212ZM100 213L84 220L88 220ZM202 200L223 196L216 199ZM198 206L222 211L215 212ZM199 213L215 220L211 220Z" fill="#39353a"/>
+              <path d="M97 190Q105 191 110 187Q127 175 137 192Q124 182 113 192Q107 197 97 190M109 191L101 186L112 189ZM202 190Q194 191 189 187Q172 175 162 192Q175 182 186 192Q192 197 202 190M190 191L198 186L187 189Z" fill="#343237"/>
+              <path d="M149 194C140 189 144 199 149 199C154 199 159 189 149 194" fill="#353439"/>
+            </g>
+            <path d="M141 207Q149 203 157 207Q155 218 149 218Q143 218 141 207Z" fill="#ff6469" stroke-width="2.6"/>
+            <path d="M149 208V213" stroke="#c43549" stroke-width="1.6"/>
+            <path d="M135 201Q141 214 149 203Q156 214 164 201Q160 211 149 204Q139 212 135 201" fill="#353439" stroke-width="1.2"/>
+            <path d="M149 197V203" stroke-width="2.2"/>
+            <!-- Cánh tay và bàn chân chuyển động quanh hai khớp -->
+            <g transform="translate(200 268)">
+              <g class="fortune-arm">
+                <path d="M-12-14Q14-32 15-64L45-64C48-29 24 6-4 13"/>
+                <path d="M-5-23Q10 8 43-52Q40-7-5 11Z" stroke="none" fill="#e5eaec"/>
+                <g transform="translate(30 -63)">
+                  <g class="fortune-paw">
+                    <path d="M-15 1Q-21-7-14-15Q-7-23 6-18Q17-15 16-1Q16 5 8 4Q3 6-3 4Q-12 5-15 1Z"/>
+                    <path d="M-5-10Q-9-6-6 3M3-9Q0-4 4 4" fill="none" stroke-width="2.3"/>
+                    <path d="M-13 0Q2 3 14-3Q14 4 3 2Q-8 4-13 0" fill="#dce3e5" stroke="none"/>
+                  </g>
+                </g>
+              </g>
+            </g>
+          </g>
+          <use class="fortune-glint" href="#cat-star" x="165" y="345" fill="#fffde9" style="--delay:-.65s"/>
+        </g>
+      </svg>
+      <div class="fortune-track"><div class="fortune-streak"></div></div>
+    </div>
     <div id="auth-status" class="auth-status" role="status" aria-live="polite" hidden=""></div>
     <button type="submit" id="auth-submit" class="auth-submit">Đăng nhập</button>
-    <p>Quên mật khẩu? Liên hệ quản trị viên để được cấp lại.</p>
+    <p>Quên mật khẩu? Liên hệ AO Thanh Tú để cấp lại nhé.</p>
   </form>
 </div>
 <div class="shell" hidden="">
